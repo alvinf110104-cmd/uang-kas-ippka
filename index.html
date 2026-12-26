@@ -7,37 +7,31 @@
 <title>UANG KAS IPPKA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17231f;background:#f4f7f5}
-*{box-sizing:border-box}body{margin:0}.wrap{max-width:850px;margin:auto;padding:18px}
-header{background:#153d32;color:white;padding:25px 20px;border-radius:18px;margin:18px auto}
-header p{margin:5px 0 0;color:#c9e4d8}.eyebrow{font-size:12px;letter-spacing:1.5px;color:#c9e4d8}
-h1{font-size:26px;margin:5px 0}.balance{font-size:32px;font-weight:750;margin:15px 0}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff1b;border-radius:12px;padding:12px}.stat small{display:block;color:#d2e8df}.stat strong{font-size:18px}
-.panel{background:white;border:1px solid #e1e9e4;border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 3px 12px #173d3210}
-h2{font-size:18px;margin:0 0 12px}.muted{color:#63736b;font-size:13px}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-input,select,textarea,button{font:inherit;width:100%;padding:12px;border:1px solid #d4dfd8;border-radius:10px;margin:5px 0;background:white}
-button{background:#176448;color:white;border:0;font-weight:650;cursor:pointer}button.secondary{background:#e9f1ec;color:#174a37}button:disabled{opacity:.5}
-label{font-size:13px;font-weight:600}.hidden{display:none!important}
-.item{border-bottom:1px solid #edf1ee;padding:12px 0}.item:last-child{border:0}
-.itemtop{display:flex;justify-content:space-between;gap:12px}.money{font-weight:700;white-space:nowrap}.in{color:#16804c}.out{color:#bd493d}
-.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#edf4ef;color:#315b45}
-.actions{display:flex;gap:8px;margin-top:8px}.actions button{width:auto;padding:7px 12px;font-size:13px}
-.notice{padding:10px;border-radius:10px;background:#fff7df;color:#725414;font-size:13px}
-footer{text-align:center;color:#718078;font-size:12px;padding:18px}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#172b25;background:#f3f6f4;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf2ed 0,#f5f7f5 310px,#f5f7f5 100%);min-height:100vh}.wrap{max-width:1040px;margin:0 auto;padding:28px 22px 36px}
+header{position:relative;overflow:hidden;background:linear-gradient(120deg,#0d3027 0%,#155943 55%,#24765a 100%);color:#fff;padding:28px 30px 26px;border-radius:25px;margin:8px 0 22px;box-shadow:0 18px 42px #123d2b26}
+header:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff18;border-radius:50%;right:-105px;top:-145px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;pointer-events:none}
+.brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}.brand img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:16px;padding:5px;box-shadow:0 5px 18px #001b1233}.eyebrow{font-size:10px;letter-spacing:2.1px;font-weight:800;color:#b7d9c9}.brand h1{font-size:clamp(21px,4vw,28px);letter-spacing:.2px;margin:3px 0 2px}.brand p{margin:0;color:#d2e8dd;font-size:13px}.balance-area{position:relative;z-index:1;margin-top:27px;padding-top:21px;border-top:1px solid #ffffff25}.balance-label{font-size:11px;letter-spacing:1.6px;font-weight:750;color:#c5e1d4}.balance{font-size:clamp(30px,6vw,42px);font-weight:800;letter-spacing:-1.3px;margin:8px 0 20px;font-variant-numeric:tabular-nums}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{background:#ffffff13;border:1px solid #ffffff20;border-radius:16px;padding:14px 16px;backdrop-filter:blur(8px)}.stat small{display:block;color:#d0e6dc;font-size:12px;margin-bottom:7px}.stat strong{font-size:clamp(16px,3vw,20px);font-weight:750;overflow-wrap:anywhere}
+.panel{background:#fff;border:1px solid #e5ece7;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #183d2b09}h2{font-size:18px;letter-spacing:-.25px;margin:0 0 7px;color:#183b2e}.muted{color:#718078;font-size:13px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}input,select,textarea,button{font:inherit;width:100%;padding:13px 14px;border:1px solid #dce6df;border-radius:12px;margin:6px 0;background:#fff;color:#1c3028}input:focus,select:focus,textarea:focus{outline:3px solid #d9eee2;border-color:#4b9672}button{background:#176345;color:#fff;border:0;font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.06)}button:active{transform:scale(.99)}button.secondary{background:#edf5ef;color:#20553d;border:1px solid #dcebe1}button:disabled{opacity:.5;cursor:wait}label{display:block;font-size:12px;font-weight:750;color:#385347;margin:10px 0 2px}.hidden{display:none!important}
+#transactions{padding-top:14px!important}.item{border:1px solid #edf1ee;border-radius:14px;padding:14px 15px;margin:10px 0;background:#fff}.item:last-child{border:1px solid #edf1ee}.itemtop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.itemtop strong{font-size:14px;color:#20392e}.money{font-weight:800;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}.in{color:#16804c}.out{color:#c34e43}.tag{display:inline-block;font-size:10px;font-weight:750;letter-spacing:.2px;padding:4px 9px;border-radius:20px;background:#edf5ef;color:#315b45;vertical-align:middle}.actions{display:flex;gap:8px;margin-top:10px}.actions button{width:auto;padding:8px 13px;font-size:12px;margin:0}.notice{padding:13px 14px;border-radius:13px;background:#f0f7f2;color:#41614f;border:1px solid #e0eee4;font-size:13px;line-height:1.5}#loginForm,#transactionForm{margin-top:12px}#loginMessage,#adminMessage{margin-top:10px;line-height:1.5}footer{text-align:center;color:#87958d;font-size:11px;padding:18px 8px;letter-spacing:.4px}
+@media(min-width:760px){.wrap{padding-top:36px}.panel{padding:25px 26px}.item{padding:16px 18px}}
+@media(max-width:520px){.wrap{padding:14px 13px 25px}header{padding:22px 18px;border-radius:20px;margin-top:2px}.brand img{width:50px;height:50px;border-radius:14px}.brand p{font-size:12px}.balance-area{margin-top:22px;padding-top:18px}.panel{padding:18px 15px;border-radius:17px}.row{gap:8px}.row>button{max-width:none!important;padding:11px 12px}.itemtop{gap:8px;flex-direction:column}.money{font-size:15px}.stats{gap:9px}.stat{padding:12px}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
- <div class="eyebrow">BUKU KAS DIGITAL</div>
- <h1>UANG KAS IPPKA</h1>
- <p>Informasi kas yang transparan untuk seluruh anggota</p>
- <div class="muted" style="color:#d2e8df;margin-top:18px">TOTAL SALDO KAS</div>
- <div class="balance" id="balance">Memuat...</div>
- <div class="stats">
-  <div class="stat"><small>Total pemasukan</small><strong id="income">—</strong></div>
-  <div class="stat"><small>Total pengeluaran</small><strong id="expense">—</strong></div>
+ <div class="brand">
+  <img src="logo.jpg" alt="Logo IPPKA" onerror="this.style.display='none'">
+  <div><div class="eyebrow">BUKU KAS DIGITAL</div><h1>UANG KAS IPPKA</h1><p>Informasi kas transparan untuk seluruh anggota</p></div>
+ </div>
+ <div class="balance-area">
+  <div class="balance-label">TOTAL SALDO KAS</div>
+  <div class="balance" id="balance">Memuat...</div>
+  <div class="stats">
+   <div class="stat"><small>Total pemasukan</small><strong id="income">—</strong></div>
+   <div class="stat"><small>Total pengeluaran</small><strong id="expense">—</strong></div>
+  </div>
  </div>
 </header>
 
