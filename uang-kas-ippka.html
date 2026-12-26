@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153d32">
+<title>UANG KAS IPPKA</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#17231f;background:#f4f7f5}
+*{box-sizing:border-box}body{margin:0}.wrap{max-width:850px;margin:auto;padding:18px}
+header{background:#153d32;color:white;padding:25px 20px;border-radius:18px;margin:18px auto}
+header p{margin:5px 0 0;color:#c9e4d8}.eyebrow{font-size:12px;letter-spacing:1.5px;color:#c9e4d8}
+h1{font-size:26px;margin:5px 0}.balance{font-size:32px;font-weight:750;margin:15px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ffffff1b;border-radius:12px;padding:12px}.stat small{display:block;color:#d2e8df}.stat strong{font-size:18px}
+.panel{background:white;border:1px solid #e1e9e4;border-radius:16px;padding:17px;margin:14px 0;box-shadow:0 3px 12px #173d3210}
+h2{font-size:18px;margin:0 0 12px}.muted{color:#63736b;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+input,select,textarea,button{font:inherit;width:100%;padding:12px;border:1px solid #d4dfd8;border-radius:10px;margin:5px 0;background:white}
+button{background:#176448;color:white;border:0;font-weight:650;cursor:pointer}button.secondary{background:#e9f1ec;color:#174a37}button:disabled{opacity:.5}
+label{font-size:13px;font-weight:600}.hidden{display:none!important}
+.item{border-bottom:1px solid #edf1ee;padding:12px 0}.item:last-child{border:0}
+.itemtop{display:flex;justify-content:space-between;gap:12px}.money{font-weight:700;white-space:nowrap}.in{color:#16804c}.out{color:#bd493d}
+.tag{font-size:11px;padding:3px 8px;border-radius:20px;background:#edf4ef;color:#315b45}
+.actions{display:flex;gap:8px;margin-top:8px}.actions button{width:auto;padding:7px 12px;font-size:13px}
+.notice{padding:10px;border-radius:10px;background:#fff7df;color:#725414;font-size:13px}
+footer{text-align:center;color:#718078;font-size:12px;padding:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="eyebrow">BUKU KAS DIGITAL</div>
+ <h1>UANG KAS IPPKA</h1>
+ <p>Informasi kas yang transparan untuk seluruh anggota</p>
+ <div class="muted" style="color:#d2e8df;margin-top:18px">TOTAL SALDO KAS</div>
+ <div class="balance" id="balance">Memuat...</div>
+ <div class="stats">
+  <div class="stat"><small>Total pemasukan</small><strong id="income">—</strong></div>
+  <div class="stat"><small>Total pengeluaran</small><strong id="expense">—</strong></div>
+ </div>
+</header>
+
+<section class="panel">
+ <div class="row" style="align-items:center">
+  <div><h2 style="margin:0">Riwayat transaksi</h2><div class="muted">Dapat dilihat oleh semua orang</div></div>
+  <button class="secondary" style="max-width:130px" onclick="loadTransactions()">Muat ulang</button>
+ </div>
+ <div id="transactions" class="muted" style="padding-top:12px">Memuat transaksi...</div>
+</section>
+
+<section class="panel" id="loginPanel">
+ <h2>Login admin</h2>
+ <p class="muted">Khusus pengelola kas IPPKA.</p>
+ <form id="loginForm">
+  <label>Email admin</label><input id="email" type="email" autocomplete="username" required placeholder="Email admin">
+  <label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password">
+  <button type="submit">Masuk sebagai admin</button>
+ </form>
+ <div id="loginMessage" class="muted" aria-live="polite"></div>
+</section>
+
+<section class="panel hidden" id="adminPanel">
+ <div class="row" style="align-items:center">
+  <div><h2>Panel admin</h2><div class="muted" id="adminEmail"></div></div>
+  <button class="secondary" style="max-width:110px" id="logoutBtn">Keluar</button>
+ </div>
+ <div class="notice">Admin dapat menambah dan mengedit transaksi. Penghapusan transaksi tidak tersedia.</div>
+ <h2 style="margin-top:16px" id="formTitle">Tambah transaksi</h2>
+ <form id="transactionForm">
+  <label>Jenis transaksi</label>
+  <select id="type" required><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option></select>
+  <label>Tanggal</label><input id="date" type="date" required>
+  <label>Kategori</label><input id="category" required placeholder="Contoh: Iuran bulanan">
+  <label>Jumlah (Rp)</label><input id="amount" type="number" min="1" step="1" required placeholder="Contoh: 50000">
+  <label>Keterangan (opsional)</label><textarea id="description" rows="2" placeholder="Keterangan transaksi"></textarea>
+  <button type="submit" id="saveBtn">Simpan transaksi</button>
+  <button type="button" class="secondary hidden" id="cancelEdit">Batal edit</button>
+ </form>
+ <div id="adminMessage" class="muted" aria-live="polite"></div>
+</section>
+<footer>UANG KAS IPPKA · Buku kas digital</footer>
+</div>
+<script>
+const SUPABASE_URL = "https://hxaobonbkhkriyseowio.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_zO2__FqftcOQV4_8b8drDA_jv_YPqaZ";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+let editingId = null;
+const rupiah = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0));
+const el = id => document.getElementById(id);
+const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function today(){el('date').value=new Date().toLocaleDateString('en-CA');}
+async function loadTransactions(){
+ const box=el('transactions'); box.textContent='Memuat transaksi...';
+ const {data,error}=await db.from('transactions').select('*').order('transaction_date',{ascending:false}).order('id',{ascending:false});
+ if(error){box.textContent='Gagal memuat data: '+error.message;return;}
+ let inc=0,exp=0;
+ for(const t of data){if(t.type==='pemasukan')inc+=Number(t.amount);else exp+=Number(t.amount);}
+ el('income').textContent=rupiah(inc);el('expense').textContent=rupiah(exp);el('balance').textContent=rupiah(inc-exp);
+ if(!data.length){box.innerHTML='<p class="muted">Belum ada transaksi kas.</p>';return;}
+ box.innerHTML=data.map(t=>`<div class="item">
+  <div class="itemtop"><div><strong>${safe(t.category)}</strong> <span class="tag">${t.type==='pemasukan'?'Pemasukan':'Pengeluaran'}</span><div class="muted">${safe(t.transaction_date)} · ${safe(t.description||'')}</div></div>
+  <div class="money ${t.type==='pemasukan'?'in':'out'}">${t.type==='pemasukan'?'+':'−'} ${rupiah(t.amount)}</div></div>
+  ${el('adminPanel').classList.contains('hidden')?'':`<div class="actions"><button type="button" class="secondary" onclick="startEdit(${Number(t.id)})">Edit</button></div>`}
+ </div>`).join('');
+}
+async function checkSession(){
+ const {data:{session}}=await db.auth.getSession();
+ await showSession(session);
+}
+async function showSession(session){
+ if(!session){el('loginPanel').classList.remove('hidden');el('adminPanel').classList.add('hidden');}
+ else{
+  const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();
+  if(error||!data){await db.auth.signOut();el('loginPanel').classList.remove('hidden');el('adminPanel').classList.add('hidden');el('loginMessage').textContent='Akun ini belum terdaftar sebagai admin.';return;}
+  el('loginPanel').classList.add('hidden');el('adminPanel').classList.remove('hidden');el('adminEmail').textContent=session.user.email||'Admin';
+ }
+ await loadTransactions();
+}
+el('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();el('loginMessage').textContent='Memeriksa akun...';
+ const {data,error}=await db.auth.signInWithPassword({email:el('email').value,password:el('password').value});
+ if(error){el('loginMessage').textContent='Login gagal: '+error.message;return;}
+ el('loginMessage').textContent='';await showSession(data.session);
+});
+el('logoutBtn').onclick=async()=>{await db.auth.signOut();editingId=null;resetForm();await showSession(null);};
+function resetForm(){el('transactionForm').reset();today();editingId=null;el('formTitle').textContent='Tambah transaksi';el('saveBtn').textContent='Simpan transaksi';el('cancelEdit').classList.add('hidden');}
+window.startEdit=async id=>{
+ const {data,error}=await db.from('transactions').select('*').eq('id',id).single();
+ if(error){el('adminMessage').textContent='Tidak bisa membuka transaksi: '+error.message;return;}
+ editingId=id;el('type').value=data.type;el('date').value=data.transaction_date;el('category').value=data.category;el('amount').value=data.amount;el('description').value=data.description||'';
+ el('formTitle').textContent='Edit transaksi';el('saveBtn').textContent='Simpan perubahan';el('cancelEdit').classList.remove('hidden');el('adminPanel').scrollIntoView({behavior:'smooth'});
+};
+el('cancelEdit').onclick=resetForm;
+el('transactionForm').addEventListener('submit',async e=>{
+ e.preventDefault();el('saveBtn').disabled=true;el('adminMessage').textContent='Menyimpan...';
+ const payload={type:el('type').value,transaction_date:el('date').value,category:el('category').value.trim(),amount:Number(el('amount').value),description:el('description').value.trim()||null};
+ const result=editingId?await db.from('transactions').update(payload).eq('id',editingId):await db.from('transactions').insert(payload);
+ el('saveBtn').disabled=false;
+ if(result.error){el('adminMessage').textContent='Gagal menyimpan: '+result.error.message;return;}
+ el('adminMessage').textContent='Transaksi berhasil disimpan.';resetForm();await loadTransactions();
+});
+db.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>showSession(session),0);});
+today();checkSession();
+</script>
+</body>
+</html>
