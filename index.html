@@ -3,83 +3,84 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#153d32">
+<meta name="theme-color" content="#333333">
 <title>UANG KAS IPPKA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#172b25;background:#f3f6f4;font-synthesis:none}
-*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#eaf2ed 0,#f5f7f5 310px,#f5f7f5 100%);min-height:100vh}.wrap{max-width:1040px;margin:0 auto;padding:28px 22px 36px}
-header{position:relative;overflow:hidden;background:linear-gradient(120deg,#0d3027 0%,#155943 55%,#24765a 100%);color:#fff;padding:28px 30px 26px;border-radius:25px;margin:8px 0 22px;box-shadow:0 18px 42px #123d2b26}
-header:after{content:"";position:absolute;width:310px;height:310px;border:1px solid #ffffff18;border-radius:50%;right:-105px;top:-145px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06;pointer-events:none}
-.brand{display:flex;align-items:center;gap:14px;position:relative;z-index:1}.brand img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:16px;padding:5px;box-shadow:0 5px 18px #001b1233}.eyebrow{font-size:10px;letter-spacing:2.1px;font-weight:800;color:#b7d9c9}.brand h1{font-size:clamp(21px,4vw,28px);letter-spacing:.2px;margin:3px 0 2px}.brand p{margin:0;color:#d2e8dd;font-size:13px}.balance-area{position:relative;z-index:1;margin-top:27px;padding-top:21px;border-top:1px solid #ffffff25}.balance-label{font-size:11px;letter-spacing:1.6px;font-weight:750;color:#c5e1d4}.balance{font-size:clamp(30px,6vw,42px);font-weight:800;letter-spacing:-1.3px;margin:8px 0 20px;font-variant-numeric:tabular-nums}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stat{background:#ffffff13;border:1px solid #ffffff20;border-radius:16px;padding:14px 16px;backdrop-filter:blur(8px)}.stat small{display:block;color:#d0e6dc;font-size:12px;margin-bottom:7px}.stat strong{font-size:clamp(16px,3vw,20px);font-weight:750;overflow-wrap:anywhere}
-.panel{background:#fff;border:1px solid #e5ece7;border-radius:20px;padding:22px;margin:16px 0;box-shadow:0 8px 24px #183d2b09}h2{font-size:18px;letter-spacing:-.25px;margin:0 0 7px;color:#183b2e}.muted{color:#718078;font-size:13px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}input,select,textarea,button{font:inherit;width:100%;padding:13px 14px;border:1px solid #dce6df;border-radius:12px;margin:6px 0;background:#fff;color:#1c3028}input:focus,select:focus,textarea:focus{outline:3px solid #d9eee2;border-color:#4b9672}button{background:#176345;color:#fff;border:0;font-weight:700;cursor:pointer;transition:transform .15s,filter .15s}button:hover{filter:brightness(1.06)}button:active{transform:scale(.99)}button.secondary{background:#edf5ef;color:#20553d;border:1px solid #dcebe1}button:disabled{opacity:.5;cursor:wait}label{display:block;font-size:12px;font-weight:750;color:#385347;margin:10px 0 2px}.hidden{display:none!important}
-#transactions{padding-top:14px!important}.item{border:1px solid #edf1ee;border-radius:14px;padding:14px 15px;margin:10px 0;background:#fff}.item:last-child{border:1px solid #edf1ee}.itemtop{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.itemtop strong{font-size:14px;color:#20392e}.money{font-weight:800;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}.in{color:#16804c}.out{color:#c34e43}.tag{display:inline-block;font-size:10px;font-weight:750;letter-spacing:.2px;padding:4px 9px;border-radius:20px;background:#edf5ef;color:#315b45;vertical-align:middle}.actions{display:flex;gap:8px;margin-top:10px}.actions button{width:auto;padding:8px 13px;font-size:12px;margin:0}.notice{padding:13px 14px;border-radius:13px;background:#f0f7f2;color:#41614f;border:1px solid #e0eee4;font-size:13px;line-height:1.5}#loginForm,#transactionForm{margin-top:12px}#loginMessage,#adminMessage{margin-top:10px;line-height:1.5}footer{text-align:center;color:#87958d;font-size:11px;padding:18px 8px;letter-spacing:.4px}
-@media(min-width:760px){.wrap{padding-top:36px}.panel{padding:25px 26px}.item{padding:16px 18px}}
-@media(max-width:520px){.wrap{padding:14px 13px 25px}header{padding:22px 18px;border-radius:20px;margin-top:2px}.brand img{width:50px;height:50px;border-radius:14px}.brand p{font-size:12px}.balance-area{margin-top:22px;padding-top:18px}.panel{padding:18px 15px;border-radius:17px}.row{gap:8px}.row>button{max-width:none!important;padding:11px 12px}.itemtop{gap:8px;flex-direction:column}.money{font-size:15px}.stats{gap:9px}.stat{padding:12px}}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#182b24;background:#f2f5f3;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;background:#f2f5f3;min-height:100vh}.wrap{max-width:520px;margin:0 auto;padding:0 0 90px}
+header{background:linear-gradient(145deg,#0b3b2c,#14734e);color:#fff;padding:25px 21px 24px;border-radius:0 0 27px 27px;box-shadow:0 9px 24px #0c50301c;position:relative;overflow:hidden}header:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff20;border-radius:50%;right:-100px;top:-120px;box-shadow:0 0 0 28px #ffffff0c,0 0 0 58px #ffffff08;pointer-events:none}.brand{display:flex;align-items:center;gap:12px;position:relative;z-index:1}.brand img{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:14px;padding:4px}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:800;color:#bce2cf}.brand h1{font-size:20px;margin:3px 0}.brand p{margin:0;color:#d4eadf;font-size:11px}.welcome{position:relative;z-index:1;margin-top:24px;font-size:13px;color:#d2e8dc}.balance-area{position:relative;z-index:1;margin-top:10px;padding:17px 18px 16px;background:#ffffff15;border:1px solid #ffffff24;border-radius:20px;backdrop-filter:blur(8px)}.balance-label{font-size:11px;letter-spacing:1px;font-weight:750;color:#d1e9dc}.balance{font-size:clamp(29px,8vw,37px);font-weight:800;letter-spacing:-1px;margin:8px 0 18px;font-variant-numeric:tabular-nums}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{background:#ffffff12;border-radius:13px;padding:11px 12px}.stat small{display:block;color:#d2e9dd;font-size:11px;margin-bottom:6px}.stat strong{font-size:15px;font-weight:750;overflow-wrap:anywhere}
+.content{padding:17px 15px}.panel{background:#fff;border:1px solid #e9eeeb;border-radius:19px;padding:18px;margin:0 0 14px;box-shadow:0 5px 18px #173b2b09}h2{font-size:17px;margin:0 0 5px;color:#183b2e}.muted{color:#7a8981;font-size:12px}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.row>button{flex:0 0 auto}input,select,textarea,button{font:inherit;width:100%;padding:13px 14px;border:1px solid #dfe7e2;border-radius:12px;margin:6px 0;background:#fff;color:#1c3028}input:focus,select:focus,textarea:focus{outline:3px solid #d9eee2;border-color:#4b9672}button{background:#087a4b;color:#fff;border:0;font-weight:750;cursor:pointer}button.secondary{background:#eef6f1;color:#17613f;border:1px solid #dcebe1}button:disabled{opacity:.5;cursor:wait}label{display:block;font-size:12px;font-weight:750;color:#385347;margin:10px 0 2px}.hidden{display:none!important}
+.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.quick{background:#fff;border:1px solid #e8efea;border-radius:15px;padding:14px 6px;text-align:center;color:#16613f;font-size:11px;font-weight:750}.quick .ico{display:block;font-size:22px;margin-bottom:6px}.item{border-bottom:1px solid #edf1ee;padding:14px 1px}.item:last-child{border-bottom:0}.itemtop{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.itemtop strong{font-size:13px;color:#20392e}.money{font-weight:800;white-space:nowrap;font-size:13px;font-variant-numeric:tabular-nums}.in{color:#16804c}.out{color:#c34e43}.tag{display:inline-block;font-size:9px;font-weight:750;padding:4px 8px;border-radius:20px;background:#edf5ef;color:#315b45;vertical-align:middle}.actions{display:flex;gap:8px;margin-top:10px}.actions button{width:auto;padding:8px 13px;font-size:12px;margin:0}.notice{padding:12px 13px;border-radius:12px;background:#f0f7f2;color:#41614f;border:1px solid #e0eee4;font-size:12px;line-height:1.5}#loginForm,#memberForm,#transactionForm{margin-top:12px}#loginMessage,#adminMessage{margin-top:10px;line-height:1.5}footer{text-align:center;color:#87958d;font-size:10px;padding:16px 8px;letter-spacing:.4px}.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;background:#fff;border-top:1px solid #e6ece8;padding:10px 8px calc(10px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -5px 20px #123d2b0b}.bottom-nav a{color:#668075;text-decoration:none;font-size:10px;text-align:center;font-weight:700;min-width:70px}.bottom-nav span{display:block;font-size:18px;margin-bottom:3px}.bottom-nav a.active{color:#087a4b}
+@media(min-width:600px){body{padding:20px 0}.wrap{border-radius:25px;overflow:hidden;box-shadow:0 10px 40px #153d3212;background:#f7f9f7}.content{padding:20px}}
+
+/* Tema abu-abu monokrom, gaya aplikasi mobile banking */
+:root{color:#242424;background:#f1f1f1}
+body{background:#eeeeee}
+header{background:linear-gradient(145deg,#252525,#555555);color:#fff;box-shadow:0 9px 24px #00000018}
+.eyebrow,.brand p,.welcome,.balance-label,.stat small{color:#e1e1e1}
+.balance-area{background:#ffffff18;border-color:#ffffff35}
+.stat{background:#ffffff17}
+.content{background:#eeeeee}
+.panel{border-color:#e1e1e1;box-shadow:0 5px 18px #00000008}
+h2{color:#292929}
+.muted{color:#777}
+input,select,textarea{border-color:#d5d5d5;color:#242424}
+input:focus,select:focus,textarea:focus{outline:3px solid #e3e3e3;border-color:#888}
+button{background:#454545;color:#fff}
+button.secondary{background:#eeeeee;color:#333;border:1px solid #d8d8d8}
+.quick{border-color:#e0e0e0;color:#3e3e3e}
+.item{border-bottom-color:#ededed}
+.itemtop strong{color:#292929}
+.in,.out{color:#555}
+.tag{background:#ededed;color:#555}
+.notice{background:#f0f0f0;color:#555;border-color:#e0e0e0}
+.bottom-nav{border-top-color:#e1e1e1;box-shadow:0 -5px 20px #0000000d}
+.bottom-nav a{color:#777}
+.bottom-nav a.active{color:#333}
+.brand img{background:#fff;border:1px solid #e5e5e5}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header>
- <div class="brand">
-  <img src="logo.jpg" alt="Logo IPPKA" onerror="this.style.display='none'">
-  <div><div class="eyebrow">BUKU KAS DIGITAL</div><h1>UANG KAS IPPKA</h1><p>Informasi kas transparan untuk seluruh anggota</p></div>
- </div>
- <div class="balance-area">
-  <div class="balance-label">TOTAL SALDO KAS</div>
-  <div class="balance" id="balance">Memuat...</div>
-  <div class="stats">
-   <div class="stat"><small>Total pemasukan</small><strong id="income">—</strong></div>
-   <div class="stat"><small>Total pengeluaran</small><strong id="expense">—</strong></div>
-  </div>
+ <div class="brand"><img src="logo.jpg" alt="Logo IPPKA" onerror="this.style.display='none'"><div><div class="eyebrow">DIGITAL CASH</div><h1>UANG KAS IPPKA</h1><p>Layanan informasi kas Karang Taruna</p></div></div>
+ <div class="welcome" id="welcomeText">Selamat datang di layanan kas IPPKA</div>
+ <div class="balance-area hidden" id="dashboardBalance">
+  <div class="balance-label">TOTAL SALDO KAS</div><div class="balance" id="balance">Memuat...</div>
+  <div class="stats"><div class="stat"><small>↑ Total pemasukan</small><strong id="income">—</strong></div><div class="stat"><small>↓ Total pengeluaran</small><strong id="expense">—</strong></div></div>
  </div>
 </header>
-
-<section class="panel">
- <div class="row" style="align-items:center">
-  <div><h2 style="margin:0">Riwayat transaksi</h2><div class="muted">Dapat dilihat oleh semua orang</div></div>
-  <button class="secondary" style="max-width:130px" onclick="loadTransactions()">Muat ulang</button>
- </div>
- <div id="transactions" class="muted" style="padding-top:12px">Memuat transaksi...</div>
+<div class="content">
+<section class="panel" id="memberLoginPanel">
+ <h2>Masuk sebagai anggota</h2><p class="muted">Masukkan nama untuk melihat informasi saldo dan riwayat kas.</p>
+ <form id="memberForm"><label>Nama anggota</label><input id="memberName" maxlength="60" required placeholder="Masukkan nama kamu"><button type="submit">Masuk ke UANG KAS IPPKA</button></form>
+ <div class="muted" style="margin-top:9px">Login anggota hanya untuk melihat informasi kas.</div>
 </section>
-
-<section class="panel" id="loginPanel">
- <h2>Login admin</h2>
- <p class="muted">Khusus pengelola kas IPPKA.</p>
- <form id="loginForm">
-  <label>Email admin</label><input id="email" type="email" autocomplete="username" required placeholder="Email admin">
-  <label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password">
-  <button type="submit">Masuk sebagai admin</button>
- </form>
- <div id="loginMessage" class="muted" aria-live="polite"></div>
+<section id="memberArea" class="hidden">
+ <div class="quick-actions"><div class="quick"><span class="ico">💰</span>Saldo kas</div><div class="quick"><span class="ico">📥</span>Pemasukan</div><div class="quick"><span class="ico">📤</span>Pengeluaran</div></div>
+ <section class="panel"><div class="row" style="align-items:center"><div><h2>Riwayat transaksi</h2><div class="muted">Informasi transaksi kas IPPKA</div></div><button class="secondary" style="max-width:105px" onclick="loadTransactions()">Muat ulang</button></div><div id="transactions" class="muted" style="padding-top:12px">Memuat transaksi...</div></section>
+ <section class="panel"><div class="row" style="align-items:center"><div><h2 id="memberGreeting">Anggota</h2><div class="muted">Mode lihat saja · Tidak dapat mengubah transaksi</div></div><button class="secondary" style="max-width:100px" id="memberLogout">Keluar</button></div></section>
 </section>
-
-<section class="panel hidden" id="adminPanel">
- <div class="row" style="align-items:center">
-  <div><h2>Panel admin</h2><div class="muted" id="adminEmail"></div></div>
-  <button class="secondary" style="max-width:110px" id="logoutBtn">Keluar</button>
- </div>
- <div class="notice">Admin dapat menambah dan mengedit transaksi. Penghapusan transaksi tidak tersedia.</div>
- <h2 style="margin-top:16px" id="formTitle">Tambah transaksi</h2>
- <form id="transactionForm">
-  <label>Jenis transaksi</label>
-  <select id="type" required><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option></select>
-  <label>Tanggal</label><input id="date" type="date" required>
-  <label>Kategori</label><input id="category" required placeholder="Contoh: Iuran bulanan">
-  <label>Jumlah (Rp)</label><input id="amount" type="number" min="1" step="1" required placeholder="Contoh: 50000">
-  <label>Keterangan (opsional)</label><textarea id="description" rows="2" placeholder="Keterangan transaksi"></textarea>
-  <button type="submit" id="saveBtn">Simpan transaksi</button>
-  <button type="button" class="secondary hidden" id="cancelEdit">Batal edit</button>
- </form>
- <div id="adminMessage" class="muted" aria-live="polite"></div>
+<section class="panel" id="loginPanel"><h2>Login admin</h2><p class="muted">Khusus pengelola kas IPPKA.</p>
+ <form id="loginForm"><label>Email admin</label><input id="email" type="email" autocomplete="username" required placeholder="Email admin"><label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password"><button type="submit">Masuk sebagai admin</button></form><div id="loginMessage" class="muted" aria-live="polite"></div>
 </section>
-<footer>UANG KAS IPPKA · Buku kas digital</footer>
+<section class="panel hidden" id="adminPanel"><div class="row" style="align-items:center"><div><h2>Panel admin</h2><div class="muted" id="adminEmail"></div></div><button class="secondary" style="max-width:100px" id="logoutBtn">Keluar</button></div>
+ <div class="notice">Admin dapat menambah dan mengedit transaksi. Penghapusan transaksi tidak tersedia.</div><h2 style="margin-top:16px" id="formTitle">Tambah transaksi</h2>
+ <form id="transactionForm"><label>Jenis transaksi</label><select id="type" required><option value="pemasukan">Pemasukan</option><option value="pengeluaran">Pengeluaran</option></select><label>Tanggal</label><input id="date" type="date" required><label>Kategori</label><input id="category" required placeholder="Contoh: Iuran bulanan"><label>Jumlah (Rp)</label><input id="amount" type="number" min="1" step="1" required placeholder="Contoh: 50000"><label>Keterangan (opsional)</label><textarea id="description" rows="2" placeholder="Keterangan transaksi"></textarea><button type="submit" id="saveBtn">Simpan transaksi</button><button type="button" class="secondary hidden" id="cancelEdit">Batal edit</button></form><div id="adminMessage" class="muted" aria-live="polite"></div>
+</section>
+<footer>UANG KAS IPPKA · Informasi kas transparan</footer>
 </div>
+<nav class="bottom-nav"><a href="#dashboardBalance" class="active"><span>⌂</span>Beranda</a><a href="#transactions"><span>▤</span>Riwayat</a><a href="#loginPanel"><span>♙</span>Admin</a></nav>
 <script>
 const SUPABASE_URL = "https://hxaobonbkhkriyseowio.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_zO2__FqftcOQV4_8b8drDA_jv_YPqaZ";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 let editingId = null;
+let memberMode = false;
+let memberName = '';
+function showMemberArea(name){memberMode=true;memberName=name;el('memberLoginPanel').classList.add('hidden');el('memberArea').classList.remove('hidden');el('dashboardBalance').classList.remove('hidden');el('welcomeText').textContent='Halo, '+name+' 👋';el('memberGreeting').textContent='Halo, '+name;loadTransactions();}
+function hideMemberArea(){memberMode=false;memberName='';el('memberLoginPanel').classList.remove('hidden');el('memberArea').classList.add('hidden');el('dashboardBalance').classList.add('hidden');el('welcomeText').textContent='Selamat datang di layanan kas IPPKA';el('memberName').value='';}
 const rupiah = n => new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n||0));
 const el = id => document.getElementById(id);
 const safe = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -103,14 +104,16 @@ async function checkSession(){
  await showSession(session);
 }
 async function showSession(session){
- if(!session){el('loginPanel').classList.remove('hidden');el('adminPanel').classList.add('hidden');}
+ if(!session){el('loginPanel').classList.remove('hidden');el('adminPanel').classList.add('hidden');if(memberMode){el('memberArea').classList.remove('hidden');el('dashboardBalance').classList.remove('hidden');}else{el('memberArea').classList.add('hidden');el('dashboardBalance').classList.add('hidden');}}
  else{
   const {data,error}=await db.from('admin_users').select('user_id').eq('user_id',session.user.id).maybeSingle();
   if(error||!data){await db.auth.signOut();el('loginPanel').classList.remove('hidden');el('adminPanel').classList.add('hidden');el('loginMessage').textContent='Akun ini belum terdaftar sebagai admin.';return;}
-  el('loginPanel').classList.add('hidden');el('adminPanel').classList.remove('hidden');el('adminEmail').textContent=session.user.email||'Admin';
+  el('loginPanel').classList.add('hidden');el('adminPanel').classList.remove('hidden');el('memberLoginPanel').classList.add('hidden');el('memberArea').classList.remove('hidden');el('dashboardBalance').classList.remove('hidden');el('welcomeText').textContent='Mode pengelola kas';el('adminEmail').textContent=session.user.email||'Admin';
  }
  await loadTransactions();
 }
+el('memberForm').addEventListener('submit',e=>{e.preventDefault();const name=el('memberName').value.trim();if(!name)return;showMemberArea(name);});
+el('memberLogout').onclick=()=>hideMemberArea();
 el('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();el('loginMessage').textContent='Memeriksa akun...';
  const {data,error}=await db.auth.signInWithPassword({email:el('email').value,password:el('password').value});
