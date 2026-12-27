@@ -1,63 +1,258 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kas IPPKA</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kas IPPKA</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: Arial, sans-serif;
-    }
-
-    body {
-      background: #eef0f3;
-      color: #30363d;
-    }
-
-    .app {
-      max-width: 480px;
-      min-height: 100vh;
-      margin: auto;
-      background: #f7f8fa;
-      padding-bottom: 85px;
-    }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#e9ebee;color:#30343a}
+.app{max-width:480px;min-height:100vh;margin:auto;background:#f7f8fa;padding-bottom:85px}
+header{background:#30363d;color:white;padding:22px;display:flex;align-items:center;gap:13px}
+header img{width:48px;height:48px;object-fit:contain;border-radius:50%;background:white}
+header h2{font-size:20px}
+header p{font-size:12px;color:#c4c9cf;margin-top:4px}
+.page{display:none;padding:20px}
+.page.active{display:block}
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:15px;box-shadow:0 3px 12px #0000000a}
+.label{font-size:12px;color:#858b94;margin-bottom:10px}
+.balance{font-size:28px;font-weight:bold}
+.expense{font-size:24px;font-weight:bold;color:#d65c5c}
+h3{font-size:18px;margin:20px 0 14px}
+.transaction{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #eee}
+.transaction:last-child{border:0}
+.transaction h4{font-size:14px;margin-bottom:5px}
+.transaction p{font-size:11px;color:#9298a0}
+.income{color:#299b68;font-weight:bold;font-size:13px}
+.outcome{color:#d65c5c;font-weight:bold;font-size:13px}
+.empty{text-align:center;padding:25px;color:#999;font-size:13px}
+.menu-title{font-size:19px;font-weight:bold;margin-bottom:18px}
+.btn{width:100%;padding:14px;border:0;border-radius:10px;background:#30363d;color:white;font-size:14px;margin-top:10px}
+.btn-light{background:#e8eaed;color:#30363d}
+input,textarea{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;margin:7px 0 13px;font-size:14px}
+label{font-size:13px;color:#555}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:white;display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom));box-shadow:0 -3px 15px #00000010}
+.nav{border:0;background:none;color:#9298a0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.nav span{font-size:21px}
+.nav.active{color:#30363d;font-weight:bold}
+.submenu{display:flex;gap:10px;margin-bottom:18px}
+.submenu button{flex:1;padding:13px 5px;border:0;border-radius:10px;background:#e5e7eb;color:#30363d}
+.submenu button.active{background:#30363d;color:white}
+.profile{display:flex;align-items:center;gap:15px;margin-bottom:20px}
+.avatar{width:55px;height:55px;border-radius:50%;background:#e5e7eb;display:grid;place-items:center;font-size:24px}
+.small{font-size:12px;color:#888;margin-top:5px}
+</style>
 </head>
 
 <body>
+<div class="app">
 
-  <div class="app">
+<header>
+<img src="logo.jpg" alt="Logo IPPKA">
+<div>
+<h2>IPPKA</h2>
+<p>Informasi Keuangan Kas</p>
+</div>
+</header>
 
-  <header class="header">
-    <h2>IPPKA</h2>
-    <p>Informasi Keuangan Kas</p>
-  </header>
+<!-- HOME -->
+<section id="home" class="page active">
+<div class="card">
+<div class="label">TOTAL SALDO KAS</div>
+<div class="balance" id="totalSaldo">Rp 0</div>
+</div>
 
-  <main class="content">
+<div class="card">
+<div class="label">TOTAL PENGELUARAN</div>
+<div class="expense" id="totalPengeluaran">Rp 0</div>
+</div>
 
-    <div class="card">
-      <p>TOTAL SALDO KAS</p>
-      <h1 id="totalSaldo">Rp 0</h1>
-    </div>
+<h3>Riwayat Transaksi</h3>
+<div class="card" id="riwayat">
+<div class="empty">Belum ada transaksi</div>
+</div>
+</section>
 
-    <div class="card">
-      <p>TOTAL PENGELUARAN</p>
-      <h2 id="totalPengeluaran">Rp 0</h2>
-    </div>
+<!-- STRUKTUR -->
+<section id="struktur" class="page">
+<div class="menu-title">Struktur Pengurus</div>
+<div class="card">
+<div class="empty">Data struktur pengurus belum tersedia</div>
+</div>
+</section>
 
-    <h3>Riwayat Transaksi</h3>
+<!-- KAS -->
+<section id="kas" class="page">
+<div class="menu-title">Pengelolaan Kas</div>
+<div class="submenu">
+<button class="active" onclick="showKas('pemasukan',this)">Pemasukan</button>
+<button onclick="showKas('pengeluaran',this)">Pengeluaran</button>
+</div>
 
-    <div class="card" id="riwayat">
-      <p>Belum ada transaksi</p>
-    </div>
+<div id="pemasukan" class="kas-content">
+<div class="card">
+<h3>Tambah Pemasukan</h3>
+<label>Nama penyetor</label>
+<input id="namaMasuk" placeholder="Nama penyetor">
+<label>Nominal</label>
+<input id="nominalMasuk" type="number" placeholder="Masukkan nominal">
+<label>Keterangan</label>
+<input id="ketMasuk" placeholder="Keterangan pemasukan">
+<button class="btn" onclick="tambahTransaksi('masuk')">Simpan Pemasukan</button>
+</div>
+<div class="card" id="daftarMasuk">
+<div class="empty">Belum ada pemasukan</div>
+</div>
+</div>
 
-  </main>
+<div id="pengeluaran" class="kas-content" style="display:none">
+<div class="card">
+<h3>Tambah Pengeluaran</h3>
+<label>Tujuan pengeluaran</label>
+<input id="tujuanKeluar" placeholder="Tujuan penggunaan uang">
+<label>Nominal</label>
+<input id="nominalKeluar" type="number" placeholder="Masukkan nominal">
+<label>Keterangan</label>
+<input id="ketKeluar" placeholder="Keterangan pengeluaran">
+<button class="btn" onclick="tambahTransaksi('keluar')">Simpan Pengeluaran</button>
+</div>
+<div class="card" id="daftarKeluar">
+<div class="empty">Belum ada pengeluaran</div>
+</div>
+</div>
+</section>
+
+<!-- AKUN -->
+<section id="akun" class="page">
+<div class="menu-title">Akun Saya</div>
+<div class="card">
+<div class="profile">
+<div class="avatar">👤</div>
+<div>
+<h3 id="namaAkun">Pengguna IPPKA</h3>
+<p class="small" id="jabatanAkun">Belum login</p>
+</div>
+</div>
+<hr style="border:0;border-top:1px solid #eee;margin-bottom:18px">
+<p class="label">INFORMASI PENGGUNA</p>
+<p id="infoNama">Nama: -</p>
+<br>
+<p id="infoJabatan">Jabatan: -</p>
+<br>
+<p id="infoAkses">Hak akses: -</p>
+</div>
+</section>
+
+<!-- NAVIGASI -->
+<nav class="bottom">
+<button class="nav active" onclick="navigate('home',this)">
+<span>⌂</span>Home
+</button>
+<button class="nav" onclick="navigate('struktur',this)">
+<span>♙</span>Struktur
+</button>
+<button class="nav" onclick="navigate('kas',this)">
+<span>▣</span>Kas
+</button>
+<button class="nav" onclick="navigate('akun',this)">
+<span>♙</span>Akun
+</button>
+</nav>
 
 </div>
 
+<script>
+function navigate(page,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(page).classList.add('active');
+document.querySelectorAll('.nav').forEach(n=>n.classList.remove('active'));
+button.classList.add('active');
+}
+
+function showKas(type,button){
+document.querySelectorAll('.kas-content').forEach(el=>el.style.display='none');
+document.getElementById(type).style.display='block';
+document.querySelectorAll('.submenu button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+
+let transaksi=[];
+function rupiah(n){
+return 'Rp '+Number(n).toLocaleString('id-ID');
+}
+
+function tambahTransaksi(type){
+let nama,nominal,keterangan;
+
+if(type==='masuk'){
+nama=document.getElementById('namaMasuk').value.trim();
+nominal=Number(document.getElementById('nominalMasuk').value);
+keterangan=document.getElementById('ketMasuk').value.trim();
+}else{
+nama=document.getElementById('tujuanKeluar').value.trim();
+nominal=Number(document.getElementById('nominalKeluar').value);
+keterangan=document.getElementById('ketKeluar').value.trim();
+}
+
+if(!nama||!nominal||nominal<=0){
+alert('Lengkapi nama dan nominal dengan benar');
+return;
+}
+
+transaksi.unshift({
+type,nama,nominal,keterangan,
+tanggal:new Date().toLocaleDateString('id-ID')
+});
+
+if(type==='masuk'){
+['namaMasuk','nominalMasuk','ketMasuk'].forEach(id=>document.getElementById(id).value='');
+}else{
+['tujuanKeluar','nominalKeluar','ketKeluar'].forEach(id=>document.getElementById(id).value='');
+}
+
+render();
+alert('Transaksi berhasil dicatat');
+}
+
+function render(){
+let saldo=0,pengeluaran=0;
+let semua='',masuk='',keluar='';
+
+transaksi.forEach(t=>{
+if(t.type==='masuk')saldo+=t.nominal;
+else{
+saldo-=t.nominal;
+pengeluaran+=t.nominal;
+}
+
+let html=`<div class="transaction">
+<div>
+<h4>${escapeHTML(t.nama)}</h4>
+<p>${escapeHTML(t.keterangan)} • ${t.tanggal}</p>
+</div>
+<div class="${t.type==='masuk'?'income':'outcome'}">
+${t.type==='masuk'?'+':'-'} ${rupiah(t.nominal)}
+</div>
+</div>`;
+
+semua+=html;
+if(t.type==='masuk')masuk+=html;
+else keluar+=html;
+});
+
+document.getElementById('totalSaldo').textContent=rupiah(saldo);
+document.getElementById('totalPengeluaran').textContent=rupiah(pengeluaran);
+document.getElementById('riwayat').innerHTML=semua||'<div class="empty">Belum ada transaksi</div>';
+document.getElementById('daftarMasuk').innerHTML=masuk||'<div class="empty">Belum ada pemasukan</div>';
+document.getElementById('daftarKeluar').innerHTML=keluar||'<div class="empty">Belum ada pengeluaran</div>';
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+</script>
 </body>
 </html>
